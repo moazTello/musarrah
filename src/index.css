@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pineal-50:  #F2F9F8;
+  --color-pineal-100: #D9EEE9;
+  --color-pineal-200: #B3D9D1;
+  --color-pineal-300: #5FA99C;
+  --color-pineal-500: #237366;
+  --color-pineal-700: #064239;
+  --color-pineal-900: #032C25;
+
+  --color-umber-50:  #EAD6DA;
+  --color-umber-100: #D8B6BC;
+  --color-umber-200: #B97C84;
+  --color-umber-300: #8C404D;
+  --color-umber-500: #6B1F2A;
+  --color-umber-700: #4A151E;
+  --color-umber-900: #260F14;
+
+  --color-golden-wheat-50:  #F8F5EE;
+  --color-golden-wheat-100: #EFE7D6;
+  --color-golden-wheat-200: #E1D2B5;
+  --color-golden-wheat-300: #D0BB92;
+  --color-golden-wheat-500: #BCA375;
+  --color-golden-wheat-700: #9C845E;
+  --color-golden-wheat-900: #6F5C3E;
+
+  --color-charcoal-50:  #F1F5F6;
+  --color-charcoal-100: #E7EFF2;
+  --color-charcoal-200: #BFCED6;
+  --color-charcoal-300: #83949B;
+  --color-charcoal-500: #5F747C;
+  --color-charcoal-700: #495760;
+  --color-charcoal-900: #2F3A40;
+
+  --color-red-50:  #FEF2F2;
+  --color-red-100: #FEE2E2;
+  --color-red-200: #FECACA;
+  --color-red-300: #FCA5A5;
+  --color-red-500: #EF4444;
+  --color-red-700: #B91C1C;
+  --color-red-900: #7F1D1D;
+
+  --color-amber-50:  #FFFBEB;
+  --color-amber-100: #FEF3C7;
+  --color-amber-200: #FDE68A;
+  --color-amber-300: #FCD34D;
+  --color-amber-500: #F59E0B;
+  --color-amber-700: #B45309;
+  --color-amber-900: #78350F;
+
+  --color-green-50:  #F0FDF4;
+  --color-green-100: #DCFCE7;
+  --color-green-200: #BBF7D0;
+  --color-green-300: #86EFAC;
+  --color-green-500: #22C55E;
+  --color-green-700: #15803D;
+  --color-green-900: #14532D;
+
+  --color-blue-50:  #EFF6FF;
+  --color-blue-100: #DBEAFE;
+  --color-blue-200: #BFDBFE;
+  --color-blue-300: #93C5FD;
+  --color-blue-500: #3B82F6;
+  --color-blue-700: #1D4ED8;
+  --color-blue-900: #1E3A8A;
+}
+
+html {
+  direction: rtl;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-golden-wheat-100);
+  color: var(--color-pineal-900);
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.border-3 {
+  border-width: 3px;
+}
+
+
+.printable {
+  direction: rtl;
+}
+
+.a4-page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  background: #fff;
+  overflow: hidden;
+  margin: 0 auto 8mm;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.a4-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 210mm;
+  height: 297mm;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.a4-content {
+  position: absolute;
+  left: 22mm;
+  right: 22mm;
+  color: #1a1a1a;
+  font-size: 10pt;
+}
+
+.pd-title {
+  text-align: center;
+  font-size: 15pt;
+  font-weight: 700;
+  margin: 0 0 5mm;
+  color: #064239;
+}
+
+.pd-info-row {
+  display: flex;
+  gap: 6mm;
+  align-items: flex-start;
+  margin-bottom: 5mm;
+}
+
+.pd-fields {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2mm 5mm;
+}
+
+.pd-field-label {
+  font-size: 8pt;
+  color: #555;
+}
+
+.pd-field-value {
+  font-size: 10pt;
+  font-weight: 600;
+  border-bottom: 0.3mm dotted #999;
+  min-height: 5mm;
+}
+
+.pd-qr {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.pd-qr-caption {
+  font-size: 7pt;
+  color: #555;
+  margin-top: 1mm;
+}
+
+.pd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+}
+
+.pd-table th,
+.pd-table td {
+  border: 0.25mm solid #666;
+  padding: 1.2mm 2mm;
+  text-align: right;
+  height: 7mm;
+}
+
+.pd-table th {
+  background: #eee;
+  font-weight: 700;
+  font-size: 8.5pt;
+}
+
+.pd-table-caption {
+  font-weight: 700;
+  font-size: 10pt;
+  margin-bottom: 2mm;
+  color: #064239;
+}
+
+.a4-pagenum {
+  position: absolute;
+  bottom: 12mm;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 8pt;
+  color: #777;
+}
+
+.a4-mask {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: #fff;
+  pointer-events: none;
+}
+
+.pd-dateline {
+  margin-top: 6mm;
+  font-size: 9.5pt;
+  font-weight: 600;
+  color: #064239;
+  text-align: right;
+}
+
+.pd-dateline .sep {
+  display: inline-block;
+  min-width: 4mm;
+  text-align: center;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .printable,
+  .printable * {
+    visibility: visible !important;
+  }
+
+  .printable {
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    margin: 0 !important;
+  }
+
+  .a4-page {
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .a4-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

@@ -1,0 +1,146 @@
+// مستخدمين وهميين — أربعة أدوار، تسجيل الدخول بـ username
+export const mockUsers = [
+  {
+    id: 1,
+    username: "sami",
+    first_name: "سامي",
+    middle_name: "ضرار",
+    last_name: "زكريا",
+    full_name: "سامي ضرار زكريا",
+    phone: "0900000001",
+    password: "moaz",
+    role: "admin",
+  },
+  {
+    id: 2,
+    username: "kinan",
+    first_name: "كنان",
+    middle_name: "فتحي",
+    last_name: "العايد",
+    full_name: "كنان فتحي العايد",
+    phone: "0900000002",
+    password: "moaz",
+    role: "manager",
+  },
+  {
+    id: 3,
+    username: "moaz",
+    first_name: "محمد معاذ",
+    middle_name: "محمد سامح",
+    last_name: "تللو",
+    full_name: "محمد معاذ محمد سامح تللو",
+    phone: "0968767511",
+    password: "moaz",
+    role: "employee",
+  },
+  {
+    id: 4,
+    username: "yaman",
+    first_name: "محمد يمان",
+    middle_name: "محمد سامح",
+    last_name: "تللو",
+    full_name: "محمد يمان محمد سامح تللو",
+    phone: "0900000004",
+    password: "moaz",
+    role: "inspector",
+  },
+];
+
+// تصاريح وهمية — نفس حقول الباك (الـ qr_code نص مشفّر واحد)
+export const mockDocuments = [
+  {
+    id: 1,
+    property_number: "PR-1024",
+    license_number: "LC-88231",
+    license_type: "نقل مواد إنشائية",
+    driver_name: "عبد الله يوسف الأحمد",
+    vehicle_number: "دمشق 458712",
+    driver_phone: "0933123456",
+    work_location: "المزة - أوتوستراد",
+    national_id: "01020304050",
+    license_date: "2026-07-20",
+    license_duration: "2027-01-20",
+    user_id: 3,
+    // نص مشفّر وهمي يمثّل ما يرجّعه Crypt::encryptString من الباك
+    qr_code: "ENCbase64exampleAAA111doc1",
+    created_at: "2026-07-20T10:00:00Z",
+    materials: [
+      {
+        id: 1,
+        name: "إسمنت بورتلاندي",
+        quantity: "120",
+        unit: "كيس",
+        type: "مواد بناء",
+      },
+      {
+        id: 2,
+        name: "حديد تسليح 16مم",
+        quantity: "4.5",
+        unit: "طن",
+        type: "معادن",
+      },
+    ],
+    // معلومة الفحص — للأدمن فقط بالعرض
+    inspection: {
+      id: 1,
+      inspector_name: "نور محمود إبراهيم",
+      finished_at: "2026-07-20T13:00:00Z",
+      result: "matched",
+    },
+  },
+  {
+    id: 2,
+    property_number: "PR-2048",
+    license_number: "LC-77120",
+    license_type: "نقل رمل وبحص",
+    driver_name: "ماهر سليم القاسم",
+    vehicle_number: "حلب 220145",
+    driver_phone: "0944765432",
+    work_location: "الشيخ نجار الصناعية",
+    national_id: "11121314151",
+    license_date: "2026-07-15",
+    license_duration: "2027-03-15",
+    user_id: 3,
+    qr_code: "ENCbase64exampleBBB222doc2",
+    created_at: "2026-07-15T14:30:00Z",
+    materials: [
+      { id: 3, name: "رمل ناعم", quantity: "30", unit: "م3", type: "ركام" },
+      { id: 4, name: "بحص مدرج", quantity: "25", unit: "م3", type: "ركام" },
+    ],
+    inspection: null, // ما انفحص بعد
+  },
+  {
+    id: 3,
+    property_number: "PR-3072",
+    license_number: "LC-66093",
+    license_type: "نقل مواد عازلة",
+    driver_name: "وسيم فادي الخطيب",
+    vehicle_number: "حمص 130998",
+    driver_phone: "0955112233",
+    work_location: "المنطقة الحرة",
+    national_id: "21222324252",
+    license_date: "2026-07-10",
+    license_duration: "2027-04-10",
+    user_id: 3,
+    qr_code: "ENCbase64exampleCCC333doc3",
+    created_at: "2026-07-10T09:00:00Z",
+    materials: [
+      { id: 5, name: "صوف صخري", quantity: "200", unit: "لوح", type: "عوازل" },
+    ],
+    inspection: null,
+  },
+];
+
+// فحوصات وهمية
+export const mockInspections = [
+  {
+    id: 1,
+    document_id: 1,
+    inspector_name: "نور محمود إبراهيم",
+    status: "completed",
+    result: "matched",
+    started_at: "2026-07-20T12:00:00Z",
+    finished_at: "2026-07-20T13:00:00Z",
+    created_at: "2026-07-20T12:00:00Z",
+  },
+];
